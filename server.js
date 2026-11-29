@@ -59,18 +59,35 @@ app.post('/api/stiker', async (req, res) => {
   res.json({ stiker: '' });
 });
 
+// --- DOWNLOAD BARU - BISA BEDAIN TIKTOK & IG KAK! ---
 app.post('/api/download', async (req, res) => {
   const { url, tipe } = req.body;
   if (!url) return res.json({ error: 'Link kosong Bos!' });
   const RAPID_KEY = process.env.RAPIDAPI_KEY;
-  const RAPID_HOST = process.env.RAPIDAPI_HOST || 'tiktok-download-without-watermark.p.rapidapi.com';
   if (!RAPID_KEY) return res.json({ error: 'RAPIDAPI_KEY belum di set di server Bos!' });
+
   try {
-    const r = await fetch('https://' + RAPID_HOST + '/api?url=' + encodeURIComponent(url), { method: 'GET', headers: { 'X-RapidAPI-Key': RAPID_KEY, 'X-RapidAPI-Host': RAPID_HOST } });
-    const data = await r.json();
-    let video = data.data?.play || data.data?.video || data.data?.wmplay || data.data?.hdplay || data.url || data.link || data.result || data.downloadUrl;
-    if (!video) return res.json({ error: 'Link video gak ketemu Bos!', raw: data });
-    return res.json({ links: [{ link: video, tipe: tipe || 'mp4' }] });
+    let RAPID_HOST, apiUrl, video;
+
+    if (url.includes('instagram.com')) {
+      // IG REELS
+      RAPID_HOST = 'instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com';
+      apiUrl = `https://${RAPID_HOST}/?url=${encodeURIComponent(url)}`;
+      const r = await fetch(apiUrl, { headers: { 'X-RapidAPI-Key': RAPID_KEY, 'X-RapidAPI-Host': RAPID_HOST } });
+      const data = await r.json();
+      video = data.data?.video || data.data?.download_url || data.download_url || data.url || data.link || data.result?.video || data.result;
+      if (!video) return res.json({ error: 'Link video IG gak ketemu Bos! Pastiin reelnya public & RapidAPI IG udah di-subscribe Bos!', raw: data });
+      return res.json({ links: [{ link: video, tipe: 'mp4' }] });
+    } else {
+      // TIKTOK - TETAP PAKE YANG LAMA
+      RAPID_HOST = 'tiktok-download-without-watermark.p.rapidapi.com';
+      apiUrl = 'https://' + RAPID_HOST + '/api?url=' + encodeURIComponent(url);
+      const r = await fetch(apiUrl, { headers: { 'X-RapidAPI-Key': RAPID_KEY, 'X-RapidAPI-Host': RAPID_HOST } });
+      const data = await r.json();
+      video = data.data?.play || data.data?.video || data.data?.wmplay || data.data?.hdplay || data.url || data.link || data.result || data.downloadUrl;
+      if (!video) return res.json({ error: 'Link video gak ketemu Bos!', raw: data });
+      return res.json({ links: [{ link: video, tipe: tipe || 'mp4' }] });
+    }
   } catch (e) { return res.json({ error: 'Gagal RapidAPI Bos! ' + e.message }); }
 });
 
@@ -79,7 +96,6 @@ app.get('/api/stalk', async (req, res) => {
   res.json({ username, info: 'https://instagram.com/' + username });
 });
 
-// --- BUAT VERCEL KAK, JANGAN APP.LISTEN LANGSUNG KAK! ---
 if (require.main === module) {
   const PORT = process.env.PORT || 3000;
   app.listen(PORT, () => console.log('KING jalan ' + PORT));

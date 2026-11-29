@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING BANGCATS AI - Owner: Catur K.A</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui;padding:12px;padding-bottom:80px}
+h1{text-align:center;font-size:26px;margin:10px 0}
+h1 span{color:#ff5da2}
+h3{margin:0 0 10px 0}
+.card{background:#1a1a1a;border-radius:16px;padding:14px;margin-bottom:14px}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;background:#2a2a2a;color:#fff;font-size:14px;outline:none}
+button{padding:10px 14px;border:none;border-radius:10px;background:#2a2a2a;color:#fff;font-weight:700;cursor:pointer;margin:2px}
+button:hover{opacity:.85}
+button.s{background:#333}
+button:active{transform:scale(.95)}
+img{max-width:100%;border-radius:12px}
+audio{width:100%;margin-top:8px}
+.small{font-size:12px;color:#aaa}
+#notif{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#ff5da2;color:#fff;padding:10px 18px;border-radius:20px;font-weight:800;display:none;z-index:999}
+.chatbox{height:280px;overflow-y:auto;background:#0f0f0f;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.msg.user{background:#ff5da2;align-self:flex-end;color:#fff}
+.msg.ai{background:#2a2a2a;align-self:flex-start}
+</style>
+</head>
+<body>
+<div id="notif"></div>
+
+<!-- PALING ATAS - BINGKAI LUAR + BINGKAI DALAM - UDAH FIX -->
+
+  <br>
+  <!-- BINGKAI DALAM 2 - OWNER -->
+  <!-- OWNER - UDAH DITENGAH SEMUA -->
+<div class="card" style="text-align:center;border:2px solid #ff5da2">
+<p style="margin:0;font-weight:900;font-size:22px;text-align:center">KING BANGCATS AI</p>
+<p class="small" style="margin:6px 0 0 0;text-align:center"> <b>INSTAGRAM<a/b></p> 
+<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+<a href="https://www.instagram.com/bangcats.id" target="_blank"><button style="background:#E1306C">📸 @bangcats.id</button></a>
+<a href="https://www.instagram.com/__kerass" target="_blank"><button style="background:#833AB4">📸 @__kerass</button></a>
+</div>
+</div>
+  </div>
+</div>
+
+<!-- CUACA -->
+<div class="card">
+<h3>🌦️ Cuaca Hari Ini</h3>
+<p class="small">Default Jakarta, bisa cek semua 38 Provinsi Indonesia Bos!</p>
+<div style="display:flex;gap:5px">
+<select id="kotaCuaca">
+<option value="-6.20,106.84" selected>DKI Jakarta - Jakarta</option>
+<option value="5.55,95.32">Aceh - Banda Aceh</option>
+<option value="3.59,98.67">Sumatera Utara - Medan</option>
+<option value="-0.95,100.35">Sumatera Barat - Padang</option>
+<option value="0.53,101.44">Riau - Pekanbaru</option>
+<option value="-1.61,103.61">Jambi - Jambi</option>
+<option value="-3.00,104.75">Sumatera Selatan - Palembang</option>
+<option value="-3.79,102.26">Bengkulu - Bengkulu</option>
+<option value="-5.45,105.26">Lampung - Bandar Lampung</option>
+<option value="-2.74,106.71">Bangka Belitung - Pangkal Pinang</option>
+<option value="0.92,104.44">Kepulauan Riau - Tanjung Pinang</option>
+<option value="-6.91,107.60">Jawa Barat - Bandung</option>
+<option value="-7.00,110.42">Jawa Tengah - Semarang</option>
+<option value="-7.79,110.37">DI Yogyakarta - Jogja</option>
+<option value="-7.25,112.75">Jawa Timur - Surabaya</option>
+<option value="-6.12,106.15">Banten - Serang</option>
+<option value="-8.65,115.21">Bali - Denpasar</option>
+<option value="-8.58,116.09">Nusa Tenggara Barat - Mataram</option>
+<option value="-10.17,123.60">Nusa Tenggara Timur - Kupang</option>
+<option value="-0.02,109.34">Kalimantan Barat - Pontianak</option>
+<option value="-2.21,113.91">Kalimantan Tengah - Palangka Raya</option>
+<option value="-3.32,114.59">Kalimantan Selatan - Banjarmasin</option>
+<option value="0.50,117.15">Kalimantan Timur - Samarinda</option>
+<option value="2.84,117.37">Kalimantan Utara - Tanjung Selor</option>
+<option value="1.47,124.84">Sulawesi Utara - Manado</option>
+<option value="-0.89,119.86">Sulawesi Tengah - Palu</option>
+<option value="-5.14,119.42">Sulawesi Selatan - Makassar</option>
+<option value="-3.99,122.51">Sulawesi Tenggara - Kendari</option>
+<option value="0.54,123.05">Gorontalo - Gorontalo</option>
+<option value="-2.68,118.89">Sulawesi Barat - Mamuju</option>
+<option value="-3.70,128.18">Maluku - Ambon</option>
+<option value="0.79,127.38">Maluku Utara - Ternate</option>
+<option value="-2.53,140.71">Papua - Jayapura</option>
+<option value="-0.86,131.25">Papua Barat - Manokwari</option>
+<option value="-7.73,139.67">Papua Selatan - Merauke</option>
+<option value="-4.27,136.88">Papua Tengah - Nabire</option>
+<option value="-4.09,138.95">Papua Pegunungan - Wamena</option>
+<option value="-1.03,131.29">Papua Barat Daya - Sorong</option>
+</select>
+<button onclick="cekCuaca()" style="background:#00bfff;white-space:nowrap">Cek Cuaca</button>
+</div>
+<div id="hasilCuaca" style="margin-top:10px;text-align:center"><p class="small">Lagi load cuaca Jakarta Bos...</p></div>
+</div>
+
+<!-- SHOLAT -->
+<div class="card">
+<h3>🕌 Jadwal Sholat Hari Ini</h3>
+<p class="small">Default Jakarta, bisa ganti semua provinsi! Metode Kemenag RI Bos!</p>
+<div style="display:flex;gap:5px">
+<select id="kotaSholat">
+<option value="Jakarta" selected>DKI Jakarta - Jakarta</option>
+<option value="Banda Aceh">Aceh - Banda Aceh</option>
+<option value="Medan">Sumatera Utara - Medan</option>
+<option value="Padang">Sumatera Barat - Padang</option>
+<option value="Pekanbaru">Riau - Pekanbaru</option>
+<option value="Jambi">Jambi - Jambi</option>
+<option value="Palembang">Sumatera Selatan - Palembang</option>
+<option value="Bengkulu">Bengkulu - Bengkulu</option>
+<option value="Bandar Lampung">Lampung - Bandar Lampung</option>
+<option value="Pangkal Pinang">Bangka Belitung - Pangkal Pinang</option>
+<option value="Tanjung Pinang">Kepulauan Riau - Tanjung Pinang</option>
+<option value="Bandung">Jawa Barat - Bandung</option>
+<option value="Semarang">Jawa Tengah - Semarang</option>
+<option value="Yogyakarta">DI Yogyakarta - Jogja</option>
+<option value="Surabaya">Jawa Timur - Surabaya</option>
+<option value="Serang">Banten - Serang</option>
+<option value="Denpasar">Bali - Denpasar</option>
+<option value="Mataram">Nusa Tenggara Barat - Mataram</option>
+<option value="Kupang">Nusa Tenggara Timur - Kupang</option>
+<option value="Pontianak">Kalimantan Barat - Pontianak</option>
+<option value="Palangka Raya">Kalimantan Tengah - Palangka Raya</option>
+<option value="Banjarmasin">Kalimantan Selatan - Banjarmasin</option>
+<option value="Samarinda">Kalimantan Timur - Samarinda</option>
+<option value="Tanjung Selor">Kalimantan Utara - Tanjung Selor</option>
+<option value="Manado">Sulawesi Utara - Manado</option>
+<option value="Palu">Sulawesi Tengah - Palu</option>
+<option value="Makassar">Sulawesi Selatan - Makassar</option>
+<option value="Kendari">Sulawesi Tenggara - Kendari</option>
+<option value="Gorontalo">Gorontalo - Gorontalo</option>
+<option value="Mamuju">Sulawesi Barat - Mamuju</option>
+<option value="Ambon">Maluku - Ambon</option>
+<option value="Ternate">Maluku Utara - Ternate</option>
+<option value="Jayapura">Papua - Jayapura</option>
+<option value="Manokwari">Papua Barat - Manokwari</option>
+<option value="Merauke">Papua Selatan - Merauke</option>
+<option value="Nabire">Papua Tengah - Nabire</option>
+<option value="Wamena">Papua Pegunungan - Wamena</option>
+<option value="Sorong">Papua Barat Daya - Sorong</option>
+</select>
+<button onclick="cekSholat()" style="background:#00c853;white-space:nowrap">Cek Sholat</button>
+</div>
+<div id="hasilSholat" style="margin-top:10px;text-align:center"><p class="small">Lagi load sholat Jakarta Bos...</p></div>
+<div id="countdownSholat" style="text-align:center;margin-top:8px;font-weight:800;color:#ff5da2"></div>
+</div>
+
+<!-- CHAT WA BERSIH - GAK RAME -->
+<div class="card" style="padding:0;overflow:hidden;background:#0b141a">
+<div style="display:flex;align-items:center;gap:10px;background:#202c33;padding:12px">
+<div style="width:42px;height:42px;border-radius:50%;background:#ff5da2;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative">👑<span style="position:absolute;bottom:-2px;right:-2px;width:16px;height:16px;background:#0095F6;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:10px;border:2px solid #202c33">✓</span></div>
+<div style="flex:1"><p style="margin:0;font-weight:800;font-size:16px;color:#fff;display:flex;align-items:center;gap:5px">KING BANGCATS AI <span style="width:18px;height:18px;background:#0095F6;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:900">✓</span></p><p style="margin:0;font-size:12px;color:#00a884">Online</p></div>
+<div style="font-size:20px">📞</div><div style="font-size:20px">📹</div>
+</div>
+<div class="chatbox" id="chatBox" style="height:340px;background:#0b141a;padding:12px;border:none;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+<div style="display:flex;gap:8px;align-items:center;background:#111b21;padding:10px;position:relative">
+<div style="flex:1;display:flex;gap:8px;align-items:center;background:#2a3942;border-radius:28px;padding:6px 10px">
+<button onclick="bukaEmot()" style="background:none;border:none;font-size:26px;padding:0">😊</button>
+<input id="inputChat" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') kirimChat()" style="flex:1;border:none;outline:none;background:transparent;color:#fff;padding:10px 4px;font-size:16px">
+<button onclick="bukaJarum()" style="background:none;border:none;font-size:22px;padding:0">📎</button>
+</div>
+<button onclick="kirimChat()" style="background:#00a884;width:52px;height:52px;border-radius:50%;font-size:26px;flex-shrink:0;padding:0;border:none;color:#000;font-weight:900">➤</button>
+<div id="emojiBox" style="display:none;position:absolute;bottom:70px;left:8px;right:8px;background:#233138;border-radius:14px;padding:12px;z-index:99;max-height:260px;overflow-y:auto">
+<p style="margin:0 0 8px 0;font-size:12px;color:#8696a0">😊 SMILEY</p>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;font-size:26px;text-align:center;margin-bottom:12px"><span onclick="pilihEmot('😂')">😂</span><span onclick="pilihEmot('🤣')">🤣</span><span onclick="pilihEmot('😍')">😍</span><span onclick="pilihEmot('🥰')">🥰</span><span onclick="pilihEmot('😎')">😎</span><span onclick="pilihEmot('😭')">😭</span><span onclick="pilihEmot('😁')">😁</span><span onclick="pilihEmot('😅')">😅</span><span onclick="pilihEmot('😊')">😊</span><span onclick="pilihEmot('😉')">😉</span><span onclick="pilihEmot('😘')">😘</span><span onclick="pilihEmot('😜')">😜</span><span onclick="pilihEmot('🤪')">🤪</span><span onclick="pilihEmot('😇')">😇</span><span onclick="pilihEmot('🤩')">🤩</span><span onclick="pilihEmot('🥳')">🥳</span><span onclick="pilihEmot('😢')">😢</span><span onclick="pilihEmot('😡')">😡</span><span onclick="pilihEmot('🤔')">🤔</span><span onclick="pilihEmot('🙄')">🙄</span><span onclick="pilihEmot('😴')">😴</span><span onclick="pilihEmot('🤯')">🤯</span><span onclick="pilihEmot('😱')">😱</span><span onclick="pilihEmot('🥺')">🥺</span></div>
+<p style="margin:0 0 8px 0;font-size:12px;color:#8696a0">❤️ HATI & TANGAN</p>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;font-size:26px;text-align:center;margin-bottom:12px"><span onclick="pilihEmot('❤️')">❤️</span><span onclick="pilihEmot('💖')">💖</span><span onclick="pilihEmot('🙏')">🙏</span><span onclick="pilihEmot('👍')">👍</span><span onclick="pilihEmot('👎')">👎</span><span onclick="pilihEmot('👏')">👏</span><span onclick="pilihEmot('💪')">💪</span><span onclick="pilihEmot('🔥')">🔥</span><span onclick="pilihEmot('💯')">💯</span><span onclick="pilihEmot('⭐')">⭐</span><span onclick="pilihEmot('✨')">✨</span><span onclick="pilihEmot('👋')">👋</span><span onclick="pilihEmot('✌️')">✌️</span><span onclick="pilihEmot('🤙')">🤙</span><span onclick="pilihEmot('🫶')">🫶</span><span onclick="pilihEmot('👌')">👌</span></div>
+<p style="margin:0 0 8px 0;font-size:12px;color:#8696a0">👑 KING & HEWAN</p>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:8px;font-size:26px;text-align:center"><span onclick="pilihEmot('👑')">👑</span><span onclick="pilihEmot('💎')">💎</span><span onclick="pilihEmot('🎉')">🎉</span><span onclick="pilihEmot('🏆')">🏆</span><span onclick="pilihEmot('💰')">💰</span><span onclick="pilihEmot('🚀')">🚀</span><span onclick="pilihEmot('🐱')">🐱</span><span onclick="pilihEmot('😺')">😺</span><span onclick="pilihEmot('🐶')">🐶</span><span onclick="pilihEmot('🦁')">🦁</span><span onclick="pilihEmot('🐯')">🐯</span><span onclick="pilihEmot('🦄')">🦄</span><span onclick="pilihEmot('🌹')">🌹</span><span onclick="pilihEmot('🍕')">🍕</span><span onclick="pilihEmot('☕')">☕</span><span onclick="pilihEmot('✅')">✅</span></div>
+</div>
+<div id="jarumBox" style="display:none;position:absolute;bottom:70px;left:8px;right:8px;background:#111b21;border-radius:14px;padding:16px 12px;z-index:99">
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center">
+<div onclick="document.getElementById('fileGaleri').click()"><div style="width:60px;height:60px;margin:auto;background:#1f2c34;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px">🖼️</div><p style="margin:8px 0 0 0;font-size:14px;color:#ccc">Galeri</p></div>
+<div onclick="document.getElementById('fileDokumen').click()"><div style="width:60px;height:60px;margin:auto;background:#1f2c34;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px">📄</div><p style="margin:8px 0 0 0;font-size:14px;color:#ccc">Dokumen</p></div>
+</div>
+</div>
+<input type="file" id="fileGaleri" accept="image/*" style="display:none" onchange="kirimFile(this,'🖼️ Foto Galeri')">
+<input type="file" id="fileDokumen" style="display:none" onchange="kirimFile(this,'📄 Dokumen')">
+</div>
+</div>
+<script>
+function bukaEmot(){let e=document.getElementById('emojiBox');let j=document.getElementById('jarumBox');j.style.display='none';e.style.display=e.style.display=='block'?'none':'block'}
+function pilihEmot(em){document.getElementById('inputChat').value+=em;document.getElementById('inputChat').focus()}
+function bukaJarum(){let j=document.getElementById('jarumBox');let e=document.getElementById('emojiBox');e.style.display='none';j.style.display=j.style.display=='block'?'none':'block'}
+function kirimFile(input,label){if(!input.files[0]) return;tambahChat(label+' : '+input.files[0].name,'user');document.getElementById('jarumBox').style.display='none';setTimeout(()=>{tambahChat('Siap Bos! 👑 File nya udah KING terima! 🔥','ai')},600);input.value=''}
+function tambahChat(teks,siapa){let box=document.getElementById('chatBox');let d=document.createElement('div');d.style.cssText=siapa=='user'?'background:#005c4b;align-self:flex-end;border-radius:14px 14px 2px 14px;max-width:80%;padding:8px 10px 4px 10px;font-size:14.5px;color:#fff':'background:#202c33;align-self:flex-start;border-radius:14px 14px 14px 2px;max-width:80%;padding:8px 10px 4px 10px;font-size:14.5px;color:#fff';let now=new Date();let jam=String(now.getHours()).padStart(2,'0')+'.'+String(now.getMinutes()).padStart(2,'0');let jamHtml=siapa=='user'?`<div style="text-align:right;font-size:11px;color:#fff;opacity:0.9;margin-top:4px;line-height:1">${jam} <span style="color:#53bdeb;font-weight:900;font-size:12px">✓✓</span></div>`:`<div style="text-align:right;font-size:11px;color:#fff;opacity:0.7;margin-top:4px;line-height:1">${jam}</div>`;d.innerHTML=`<div>${teks}</div>${jamHtml}`;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function kirimChat(){let inp=document.getElementById('inputChat');let v=inp.value.trim();if(!v) return;tambahChat(v,'user');inp.value='';document.getElementById('emojiBox').style.display='none';document.getElementById('jarumBox').style.display='none';setTimeout(()=>{tambahChat('Yo Bos! 👑 KING siap! 🔥 Mau dibikinin apa Bos?','ai')},600)}
+tambahChat('Halo Bos! 👑 KING BANGCATS AI udah online!','ai');
+</script>
+
+<!-- GAME - UDAH PINDAH KE game.html -->
+<div class="card" style="text-align:center">
+<h3>🎮 Game KING BANGCATS AI</h3>
+<p class="small"></p>
+<p style="font-weight:800">Skor Kamu: <span id="skorGameUtama">0</span> 🔥 | Best: <span id="bestGameUtama">0</span> 👑</p>
+<a href="game.html" style="display:block;background:#ff5da2;color:#fff;padding:14px;border-radius:12px;font-weight:900;text-decoration:none;font-size:16px">🎮 MAIN GAME SEKARANG!</a>
+</div>
+<script>
+let sU=localStorage.getItem('skor_king')||'0';
+let bU=localStorage.getItem('best_king')||'0';
+let eS=document.getElementById('skorGameUtama'); if(eS) eS.innerText=sU;
+let eB=document.getElementById('bestGameUtama'); if(eB) eB.innerText=bU;
+</script>
+
+<!-- MUSIK -->
+<div class="card">
+<h3>🎵 Musik - FULL SONG</h3>
+<input id="cariLagu" placeholder="Cari lagu... Bernadya, Hindia, Tulus..." oninput="cariLaguNow()">
+<br><br>
+<div id="infoLagu" style="text-align:center"><p>🔍 Cari lagu dulu Bos!</p><img id="coverLagu" style="display:none;width:120px;height:120px;object-fit:cover;margin:0 auto"><p id="judulLagu" style="font-weight:800;margin:6px 0 0 0"></p><p id="artisLagu" class="small" style="margin:0"></p></div>
+<audio id="audioPlayer" controls></audio>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center"><button onclick="prevLagu()">⏮️ Prev</button><button onclick="playPause()" style="background:#ff5da2">⏯️ Play / Pause</button><button onclick="nextLagu()">⏭️ Next</button></div>
+<br><button onclick="downloadLaguMusik()" style="width:100%;background:#00ff00;color:#000">⬇️ DOWNLOAD LAGU YANG LAGI DIPUTER (MP3 FULL)</button>
+<div id="hasilDownloadMusik" class="small" style="margin-top:6px"></div>
+</div>
+
+<!-- EDIT FOTO + STIKER - VERSI RINGKAS, FITUR TETEP LENGKAP -->
+<div class="card">
+<h3>✍️ Edit Foto + Jadi Stiker</h3>
+
+<!-- TOMBOL PILIH - CUMA 4, PENDEK -->
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<button onclick="bukaTabEdit('foto',this)" style="background:#ff5da2;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:800">🖼️ Foto</button>
+<button onclick="bukaTabEdit('teks',this)" style="background:#2a3942;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:800">✍️ Teks</button>
+<button onclick="bukaTabEdit('emoji',this)" style="background:#2a3942;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:800">😹 Emoji</button>
+<button onclick="bukaTabEdit('stiker',this)" style="background:#2a3942;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:800">❤️ Stiker</button>
+</div>
+
+<!-- PREVIEW TETEP DI ATAS, BIAR KELIATAN TERUS -->
+<div style="background:#000;border-radius:12px;padding:8px;text-align:center;min-height:120px;position:relative;overflow:hidden">
+<img id="imgPreview" style="display:none;max-height:300px">
+<p id="previewKosong">Pilih foto dulu</p>
+<div id="teksOverlay" style="font-size:28px;font-weight:900;text-shadow:2px 2px 0 #000;position:absolute;left:0;right:0;top:10px;text-align:center;color:white"></div>
+<div id="emojiOverlay" style="font-size:50px;position:absolute;left:0;right:0;bottom:10px;text-align:center"></div>
+</div>
+
+<!-- TAB 1 : FOTO -->
+<div id="tab-foto">
+<br>
+<input type="file" id="fotoInput" accept="image/*">
+<br><br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button onclick="setFilter('none')">Asli</button>
+<button onclick="setFilter('grayscale(1)')">BW</button>
+<button onclick="setFilter('sepia(0.6)')">Vintage</button>
+<button onclick="setFilter('saturate(2)')">Barbie</button>
+<button onclick="setFilter('contrast(1.4) saturate(1.6)')">Y2K</button>
+<button onclick="setFilter('invert(1)')">Negatif</button>
+<button onclick="setFilter('brightness(1.3)')">Cerah</button>
+<button onclick="setFilter('blur(2px)')">Blur</button>
+</div>
+</div>
+
+<!-- TAB 2 : TEKS -->
+<div id="tab-teks" style="display:none">
+<br>
+<input id="inputTeks" placeholder="Tulis teks..." oninput="updateTeks()">
+<br><br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="s" onclick="gayaTeks('tebal')">B Tebal</button>
+<button class="s" onclick="gayaTeks('miring')">I Miring</button>
+<button class="s" onclick="gayaTeks('garis')">U Garis</button>
+<button class="s" onclick="gayaTeks('bayangan')">Bayangan</button>
+<button class="s" onclick="gayaTeks('outline')">Outline</button>
+<button class="s" onclick="gayaTeks('normal')">Normal</button>
+</div>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="s" onclick="ukuranTeks('kecil')">A- Kecil</button>
+<button class="s" onclick="ukuranTeks('sedang')">A Sedang</button>
+<button class="s" onclick="ukuranTeks('besar')">A+ Besar</button>
+<button class="s" onclick="ukuranTeks('jumbo')">A++ Jumbo</button>
+</div>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button onclick="warnaTeks('white')" style="background:white;color:black">Putih</button>
+<button onclick="warnaTeks('black')" style="background:black">Hitam</button>
+<button onclick="warnaTeks('#ff5da2')" style="background:#ff5da2">Pink</button>
+<button onclick="warnaTeks('yellow')" style="background:yellow;color:black">Kuning</button>
+<button onclick="warnaTeks('red')" style="background:red">Merah</button>
+<button onclick="warnaTeks('#00ff00')" style="background:#00ff00;color:black">Hijau</button>
+<button onclick="warnaTeks('cyan')" style="background:cyan;color:black">Biru</button>
+<button onclick="warnaTeks('orange')" style="background:orange;color:black">Orange</button>
+</div>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="s" onclick="fontTeks('system-ui')">Biasa</button>
+<button class="s" onclick="fontTeks('serif')">Serif</button>
+<button class="s" onclick="fontTeks('monospace')">Mono</button>
+<button class="s" onclick="fontTeks('cursive')">Lucu</button>
+<button class="s" onclick="fontTeks('fantasy')">Fantasy</button>
+</div>
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="s" onclick="posisiTeks('top')">⬆️ Atas</button>
+<button class="s" onclick="posisiTeks('middle')">⏺️ Tengah</button>
+<button class="s" onclick="posisiTeks('bottom')">⬇️ Bawah</button>
+</div>
+</div>
+
+<!-- TAB 3 : EMOJI -->
+<div id="tab-emoji" style="display:none">
+<br>
+<p class="small">Klik buat nempel, Undo buat hapus 1</p>
+<div style="display:flex;gap:5px;flex-wrap:wrap;font-size:22px">
+<button class="s" onclick="tambahEmoji('😹')">😹</button>
+<button class="s" onclick="tambahEmoji('😂')">😂</button>
+<button class="s" onclick="tambahEmoji('🥺')">🥺</button>
+<button class="s" onclick="tambahEmoji('😭')">😭</button>
+<button class="s" onclick="tambahEmoji('😍')">😍</button>
+<button class="s" onclick="tambahEmoji('😎')">😎</button>
+<button class="s" onclick="tambahEmoji('🤡')">🤡</button>
+<button class="s" onclick="tambahEmoji('👻')">👻</button>
+<button class="s" onclick="tambahEmoji('💀')">💀</button>
+<button class="s" onclick="tambahEmoji('🔥')">🔥</button>
+<button class="s" onclick="tambahEmoji('👑')">👑</button>
+<button class="s" onclick="tambahEmoji('❤️')">❤️</button>
+<button class="s" onclick="tambahEmoji('💔')">💔</button>
+<button class="s" onclick="tambahEmoji('💖')">💖</button>
+<button class="s" onclick="tambahEmoji('✨')">✨</button>
+<button class="s" onclick="tambahEmoji('⭐')">⭐</button>
+<button class="s" onclick="tambahEmoji('🌙')">🌙</button>
+<button class="s" onclick="tambahEmoji('🌸')">🌸</button>
+<button class="s" onclick="tambahEmoji('🌹')">🌹</button>
+<button class="s" onclick="tambahEmoji('🥀')">🥀</button>
+<button class="s" onclick="tambahEmoji('🍓')">🍓</button>
+<button class="s" onclick="tambahEmoji('🧸')">🧸</button>
+<button class="s" onclick="tambahEmoji('🎀')">🎀</button>
+<button class="s" onclick="tambahEmoji('🦋')">🦋</button>
+<button class="s" onclick="tambahEmoji('🐱')">🐱</button>
+<button class="s" onclick="tambahEmoji('🐶')">🐶</button>
+<button class="s" onclick="tambahEmoji('🦁')">🦁</button>
+<button class="s" onclick="tambahEmoji('🐰')">🐰</button>
+<button class="s" onclick="tambahEmoji('🎧')">🎧</button>
+<button class="s" onclick="tambahEmoji('🎤')">🎤</button>
+<button class="s" onclick="tambahEmoji('🎸')">🎸</button>
+<button class="s" onclick="tambahEmoji('⚽')">⚽</button>
+<button class="s" onclick="tambahEmoji('🏀')">🏀</button>
+<button class="s" onclick="tambahEmoji('🚀')">🚀</button>
+<button class="s" onclick="tambahEmoji('💎')">💎</button>
+<button class="s" onclick="tambahEmoji('💰')">💰</button>
+<button class="s" onclick="tambahEmoji('🍕')">🍕</button>
+<button class="s" onclick="tambahEmoji('🧋')">🧋</button>
+<button class="s" onclick="tambahEmoji('☕')">☕</button>
+<button class="s" onclick="tambahEmoji('👀')">👀</button>
+</div>
+<br>
+<button class="s" onclick="hapusSatuEmoji()">⬅️ Undo Emoji</button>
+<button class="s" onclick="hapusSemuaEmoji()">🗑️ Hapus Emoji</button>
+<button class="s" onclick="hapusTeksEdit()">🗑️ Hapus Teks</button>
+<button class="s" onclick="resetEdit()">🔄 Reset Semua</button>
+</div>
+
+<!-- TAB 4 : STIKER -->
+<div id="tab-stiker" style="display:none">
+<br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button onclick="bikinStiker()" style="background:#ff5da2">😹 Stiker Bulat</button>
+<button onclick="bikinStikerKotak()">⬛ Stiker Kotak</button>
+<button onclick="bikinStikerHati()">❤️ Stiker Hati</button>
+</div>
+<div id="boxHasilStiker" style="display:none;margin-top:10px"></div>
+</div>
+
+<br>
+<button onclick="downloadDanSave()" style="width:100%;background:#ff5da2;color:#fff;font-size:16px;padding:14px;border:none;border-radius:12px;font-weight:900">⬇️ DOWNLOAD / SAVE FOTO</button>
+<script>
+function downloadDanSave(){if(typeof downloadFoto==='function') downloadFoto();if(typeof saveKeGaleri==='function') saveKeGaleri();}
+</script>
+
+<!-- DOWNLOAD SEMUA SOSMED -->
+<div class="card">
+<h3>⬇️ Download Semua Sosmed</h3>
+<p class="small">Paste link apapun Bos! TikTok, IG, YT, FB, X, Threads, semua bisa Bos!</p>
+<input id="linkDownload" placeholder="Paste link TikTok / IG / YT / FB / X / Threads...">
+<br><br>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button onclick="downloadLagu('mp3')" style="background:#ff5da2">🎵 MP3</button>
+<button onclick="downloadLagu('mp4')">🎬 MP4</button>
+<button onclick="downloadLagu('tiktok')">🎵 TikTok</button>
+<button onclick="downloadLagu('ig')">📸 IG Reels</button>
+<button onclick="downloadLagu('yt')">▶️ YT Shorts / Video</button>
+<button onclick="downloadLagu('fb')">💙 FB Video</button>
+<button onclick="downloadLagu('x')">𝕏 X Video</button>
+<button onclick="downloadLagu('threads')">🧵 Threads</button>
+</div>
+<div id="hasilDownload" style="margin-top:10px;font-size:13px"></div>
+<p class="small" style="margin-top:8px">Contoh: Paste link IG Reels / TikTok / YT Shorts / FB Video / X / Threads, klik tombolnya Bos!</p>
+</div>
+
+<div class="card" style="text-align:center">
+<p style="margin:0;font-weight:800">👑</p>
+<p class="small" style="margin:4px 0 0 0"></b></p>
+<p class="small" style="margin:2px 0 0 0">King Bangcats by  Catur K.A</p>
+</div>
+
+<script>
+function showNotif(t){ let n=document.getElementById('notif'); n.innerText=t; n.style.display='block'; setTimeout(()=>n.style.display='none',2500); }
+function acak(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+async function cekCuaca(){
+  let v=document.getElementById('kotaCuaca').value.split(',');
+  let nama=document.getElementById('kotaCuaca').selectedOptions[0].text;
+  let box=document.getElementById('hasilCuaca'); box.innerHTML='⏳ Lagi cek cuaca '+nama+'...';
+  try{
+    let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${v[0]}&longitude=${v[1]}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJakarta`);
+    let d=await r.json(); let c=d.current; let kode=c.weather_code; let emoji='☀️'; let ket='Cerah';
+    if(kode==0){emoji='☀️';ket='Cerah Banget';} else if(kode<=2){emoji='⛅';ket='Berawan';} else if(kode==3){emoji='☁️';ket='Mendung';} else if(kode<=48){emoji='🌫️';ket='Berkabut';} else if(kode<=67){emoji='🌧️';ket='Hujan';} else if(kode<=77){emoji='❄️';ket='Salju';} else if(kode<=82){emoji='🌧️';ket='Hujan Deras';} else {emoji='⛈️';ket='Badai Petir';}
+    box.innerHTML=`<div style="font-size:50px">${emoji}</div><div style="font-size:32px;font-weight:900">${c.temperature_2m}°C</div><div>${ket} - ${nama}</div><div class="small">Terasa ${c.apparent_temperature}°C | Kelembapan ${c.relative_humidity_2m}% | Angin ${c.wind_speed_10m} km/j | Hujan ${c.precipitation} mm</div><div style="margin-top:8px;background:#2a2a2a;border-radius:10px;padding:8px">Hari ini: ${d.daily.temperature_2m_min[0]}°C - ${d.daily.temperature_2m_max[0]}°C | Peluang Hujan ${d.daily.precipitation_probability_max[0]}%</div><div style="margin-top:6px">Besok: ${d.daily.temperature_2m_min[1]}°C - ${d.daily.temperature_2m_max[1]}°C | Peluang Hujan ${d.daily.precipitation_probability_max[1]}%</div>`;
+  }catch(e){ box.innerHTML='❌ Gagal cek cuaca Bos: '+e.message; }
+}
+let dataSholatHariIni=null;
+async function cekSholat(){
+  let kota=document.getElementById('kotaSholat').value;
+  let box=document.getElementById('hasilSholat'); let cd=document.getElementById('countdownSholat');
+  box.innerHTML='⏳ Lagi cek jadwal sholat '+kota+'...'; cd.innerHTML='';
+  try{
+    let r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(kota)}&country=Indonesia&method=20`);
+    let d=await r.json(); let t=d.data.timings; dataSholatHariIni=t;
+    let tanggal=d.data.date.readable+' - '+d.data.date.hijri.day+' '+d.data.date.hijri.month.en+' '+d.data.date.hijri.year+' H';
+    function bersih(jam){ return jam.split(' ')[0].slice(0,5); }
+    box.innerHTML=`<div class="small">${tanggal} - ${kota}, Indonesia</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px"><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌙</div><div class="small">Imsak</div><b>${bersih(t.Imsak)}</b></div><div style="background:#ff5da2;border-radius:10px;padding:10px"><div style="font-size:20px">🌅</div><div class="small">Subuh</div><b>${bersih(t.Fajr)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">☀️</div><div class="small">Terbit</div><b>${bersih(t.Sunrise)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌞</div><div class="small">Dzuhur</div><b>${bersih(t.Dhuhr)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌤️</div><div class="small">Ashar</div><b>${bersih(t.Asr)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌇</div><div class="small">Maghrib</div><b>${bersih(t.Maghrib)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌙</div><div class="small">Isya</div><b>${bersih(t.Isha)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🌃</div><div class="small">Tengah Malam</div><b>${bersih(t.Lastthird)}</b></div><div style="background:#2a2a2a;border-radius:10px;padding:10px"><div style="font-size:20px">🕋</div><div class="small">Qiblat</div><b>Kiblat</b></div></div>`;
+    hitungCountdownSholat(); setInterval(hitungCountdownSholat,1000);
+  }catch(e){ box.innerHTML='❌ Gagal cek sholat Bos: '+e.message; }
+}
+function hitungCountdownSholat(){
+  if(!dataSholatHariIni) return;
+  let cd=document.getElementById('countdownSholat'); let now=new Date();
+  let list=[{nama:'Subuh',jam:dataSholatHariIni.Fajr},{nama:'Dzuhur',jam:dataSholatHariIni.Dhuhr},{nama:'Ashar',jam:dataSholatHariIni.Asr},{nama:'Maghrib',jam:dataSholatHariIni.Maghrib},{nama:'Isya',jam:dataSholatHariIni.Isha}];
+  let next=null;
+  for(let s of list){ let [h,m]=s.jam.split(' ')[0].split(':'); let waktu=new Date(); waktu.setHours(parseInt(h),parseInt(m),0,0); if(waktu>now){ next={nama:s.nama,waktu}; break; } }
+  if(!next){ cd.innerHTML='✅ Semua sholat hari ini udah kelewat Bos! Besok Subuh lagi Bos! 🤲'; return; }
+  let selisih=next.waktu-now; let jam=Math.floor(selisih/3600000); let menit=Math.floor((selisih%3600000)/60000); let detik=Math.floor((selisih%60000)/1000);
+  cd.innerHTML=`⏳ ${jam} jam ${menit} menit ${detik} detik lagi menuju <b>${next.nama}</b> 🕌<br><span class="small">Jangan sampe telat sholat Bos!</span>`;
+}
+function tambahChat(teks,siapa){ let box=document.getElementById('chatBox'); let d=document.createElement('div'); d.className='msg '+siapa; d.innerText=teks; box.appendChild(d); box.scrollTop=box.scrollHeight; }
+function quickChat(t){ document.getElementById('inputChat').value=t; kirimChat(); }
+function jawabanLokalRandom(teks){
+  let lower=teks.toLowerCase();
+  if(lower.includes('owner')||lower.includes('catur')||lower.includes('info owner')||lower.includes('siapa owner')) return acak(["Owner: Catur K.A 👑\nIG 1: @bangcats.id\nIG 2: @__kerass","Catur K.A Bos! 👑\nIG: @bangcats.id & @__kerass","Owner ku Catur K.A\nIG 1: @bangcats.id\nIG 2: @__kerass"]);
+  if(lower.includes('kamu siapa')||lower.includes('siapa kamu')||lower.includes('namamu')) return acak(["Aku KING BANGCATS AI, bot AI progamer Bos! 👑","KING BANGCATS AI Bos! Bot nya Catur K.A! 😹","Aku KING, bot progamer Bos! 🔥","KING BANGCATS AI Bos, bot AI nya Catur K.A! 👑"]);
+  if(lower.includes('kamu manusia')||lower.includes('kamu robot')||lower.includes('kamu bot')||lower.includes('kamu ai')) return acak(["Aku bot Bos, bukan manusia 😹","Bot AI Bos, tapi rasanya kaya manusia 👑","Aku bot nya Catur K.A Bos! 🔥","Bot progamer Bos! 😹"]);
+  if(lower.includes('halo')||lower.includes('hai')||lower.includes('hi')||lower.includes('assalam')||lower.includes('yo')||lower.includes('woi')||lower.includes('p')) return acak(["Yo Bos! 👑","Eh Bos! 😹","Woi Bos! 🔥","Halo Bos! 👑","Yoii Bos! 😹","Bosku! 👑","Weh Bos! 😎"]);
+  if(lower.includes('sedih')||lower.includes('galau')||lower.includes('capek')||lower.includes('nangis')) return acak(["Kenapa Bos? 🥺 Cerita dong Bos!","Eh Bos, sedih ya? Sini cerita Bos ❤️","Gapapa sedih Bos, wajar Bos 🥺","Sini Bos, KING temenin Bos 🤲","Berat ya Bos? Cerita aja Bos 🥺"]);
+  if(lower.includes('kangen')||lower.includes('rindu')) return acak(["Kangen siapa Bos? 🥺","Aduh, kangen ya Bos? ❤️","Kangen tuh berat Bos 🥺","KING temenin Bos ❤️"]);
+  if(lower.includes('seneng')||lower.includes('bahagia')||lower.includes('happy')||lower.includes('fyp')) return acak(["Wah, seneng ya Bos! 😍🔥","Gas Bos! 😹","Ikut seneng Bos! ❤️","Mantap Bos! 🔥"]);
+  if(lower.includes('marah')||lower.includes('kesel')||lower.includes('benci')) return acak(["Siapa yang bikin kesel Bos? 😤","Waduh, marah ya Bos? Cerita Bos!","Tarik nafas dulu Bos... 😤"]);
+  if(lower.includes('sayang')||lower.includes('cinta')||lower.includes('suka')) return acak(["Ehh, cinta ya Bos? 😳❤️","Suka sama siapa Bos? 😹","Cieee, lagi jatuh cinta Bos! 😍"]);
+  if(lower.includes('caption')){
+    let cT=["POV: KING lewat 👀🐱\n#kingbangcats #fyp","Jangan swipe 😂\n#kingbangcats #fyp","Ini KING 👑\n#kingbangcats #fyp","KING lewat, FYP meledak 🔥\n#kingbangcats"];
+    let cI=["KING lewat, semua lirik 😎\n#kingbangcats #reels","Gantengnya gak ada obat 👑\n#kingbangcats #ig","POV: Kamu liat KING di IG 😹\n#kingbangcats #explore"];
+    let cY=["KING BANGCATS AI IS HERE! 👑🔥\nSubscribe Bos!\n#kingbangcats #shorts","Jangan skip, nyesel Bos! 😹\n#kingbangcats #yt","FULL VIDEO KING! Gas nonton 👑\n#kingbangcats #youtube"];
+    let cF=["KING hadir Bos! 👑😹 Like + Share ya Bos!","Gantengnya KING sampe tembus FB 💙\n#kingbangcats","Share biar FYP Bos! 🔥\n#kingbangcats"];
+    let cW=["Status WA KING: Ganteng 😎👑","Kirim ke 5 temen Bos 😹🔥","Status dulu Bos, KING lewat 👑"];
+    let cX=["KING BANGCATS AI 👑😹 RT biar FYP! 🔥","Ganteng itu bonus, KING itu takdir 😎"];
+    let cTh=["KING di Threads Bos! 🧵👑 Follow yuk!","Threads nya KING, gantengnya real 😹"];
+    if(lower.includes('ig')) return acak(cI);
+    if(lower.includes('yt')) return acak(cY);
+    if(lower.includes('fb')) return acak(cF);
+    if(lower.includes('wa')) return acak(cW);
+    if(lower.includes('x')) return acak(cX);
+    if(lower.includes('threads')) return acak(cTh);
+    if(lower.includes('tiktok')) return acak(cT);
+    if(lower.includes('semua')) return "🎵 TikTok: " + acak(cT) + "\n\n📸 IG: " + acak(cI) + "\n\n▶️ YT: " + acak(cY) + "\n\n💙 FB: " + acak(cF) + "\n\n💚 WA: " + acak(cW) + "\n\n𝕏 X: " + acak(cX) + "\n\n🧵 Threads: " + acak(cTh);
+    return acak([...cT, ...cI, ...cY, ...cF, ...cW, ...cX, ...cTh]);
+  }
+  if(lower.includes('motivasi')) return acak(["Gas Bos! Jangan nyerah Bos! 🔥","Kamu bisa Bos! KING percaya Bos! 👑","Capek boleh, nyerah jangan Bos! 🔥","Kamu kuat Bos! 👑"]);
+  if(lower.includes('manusia')&&(lower.includes('perasaan')||lower.includes('pakek')||lower.includes('pake'))) return acak(["Manusia tuh pake: Hati + Otak + Firasat + Pengalaman + Moral + Insting Bos! ❤️🧠✨📚🕌🔥","Bukan cuma perasaan Bos! Pake hati, otak, firasat, pengalaman, moral, insting Bos!","Hati + Logika + Firasat + Pengalaman + Moral + Insting Bos! 👑"]);
+  if(lower.includes('cuaca')) return acak(["Cek di atas Bos! 🌦️","Cuaca nya di atas Bos! 🌦️"]);
+  if(lower.includes('sholat')) return acak(["Cek di card sholat Bos! 🕌","Sholat nya di atas Bos! 🕌"]);
+  if(lower.includes('makasih')||lower.includes('thanks')) return acak(["Sama-sama Bos! 👑","Siap Bos! 😹","Santai Bos! 🔥"]);
+  return acak(["Oke Bos! 👑","Gas Bos! 🔥","Siap Bos! 😹","Hmm, gimana Bos? 👑","Cerita lagi dong Bos! 🥺","Menarik Bos! 🔥"]);
+}
+
+let lagiKirim = false;
+async function kirimChat(){
+  if(lagiKirim) return;
+  lagiKirim = true;
+  let inp = document.getElementById('inputChat');
+  let teks = inp.value.trim(); if(!teks){ lagiKirim = false; return; }
+  tambahChat(teks,'user'); inp.value='';
+  document.getElementById('emojiBox').style.display='none';
+  document.getElementById('jarumBox').style.display='none';
+
+  let loadingId = 'loading-' + Date.now();
+  let box = document.getElementById('chatBox');
+  box.innerHTML += `<div class="msg ai" id="${loadingId}">⏳ KING mikir dulu Bos...</div>`;
+  box.scrollTop = box.scrollHeight;
+
+  let lower = teks.toLowerCase();
+  let jawabanLokal = '';
+  if(lower.includes('sholat')){ jawabanLokal = dataSholatHariIni ? `🕌 Subuh ${dataSholatHariIni.Fajr} | Dzuhur ${dataSholatHariIni.Dhuhr} | Ashar ${dataSholatHariIni.Asr} | Maghrib ${dataSholatHariIni.Maghrib} | Isya ${dataSholatHariIni.Isha}` : '🕌 Cek jadwal sholat di atas Bos!'; }
+  if(lower.includes('cuaca')){ jawabanLokal = '👑 Cek cuaca di atas Bos!'; }
+
+  try{
+    let r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ pesan: teks, mood:'netral' })
+    });
+    let d = await r.json();
+    document.getElementById(loadingId)?.remove();
+    if(d.balas){ tambahChat(d.balas,'ai'); }
+    else if(d.reply){ tambahChat(d.reply,'ai'); }
+    else if(jawabanLokal){ tambahChat(jawabanLokal,'ai'); }
+    else { tambahChat(jawabanLokalRandom(teks),'ai'); }
+  }catch(e){
+    document.getElementById(loadingId)?.remove();
+    if(jawabanLokal) tambahChat(jawabanLokal,'ai');
+    else tambahChat(jawabanLokalRandom(teks),'ai');
+  }
+  lagiKirim = false;
+}
+
+let skorGame=parseInt(localStorage.getItem('skor_king')||'0');
+let bestGame=parseInt(localStorage.getItem('best_king')||'0');
+let angkaRahasia=Math.floor(Math.random()*10)+1; let klikKucing=0;
+function updateSkor(){ let s=document.getElementById('skorGame'); if(s) s.innerText=skorGame; let b=document.getElementById('bestGame'); if(b) b.innerText=bestGame; localStorage.setItem('skor_king',skorGame); if(skorGame>bestGame){ bestGame=skorGame; localStorage.setItem('best_king',bestGame); } }
+function tambahSkor(n=10){ skorGame+=n; updateSkor(); showNotif('+'+n+' Poin Bos! 🔥'); }
+function resetSkorGame(){ skorGame=0; bestGame=0; localStorage.removeItem('skor_king'); localStorage.removeItem('best_king'); updateSkor(); showNotif('Skor di-reset Bos!'); }
+function mainGame(nama){
+  let area=document.getElementById('areaGame'); updateSkor();
+  if(nama=='tebakangka'){ angkaRahasia=Math.floor(Math.random()*10)+1; area.innerHTML=`<b>🔢 Tebak Angka 1-10 Bos!</b><br><br><input id="tebakAngkaInput" type="number" placeholder="1-10" style="width:120px;text-align:center"><br><br><button onclick="cekTebakAngka()" style="background:#ff5da2">Tebak!</button><div id="hasilGame"></div>`; }
+  if(nama=='tebakemoji'){ let list=[['😹','Kucing Ketawa'],['🔥','Api'],['👑','Mahkota'],['🍕','Pizza'],['🐶','Anjing'],['🌹','Mawar']]; let p=list[Math.floor(Math.random()*list.length)]; area.innerHTML=`<b>😹 Tebak Emoji Ini Apa Bos?</b><div style="font-size:60px">${p[0]}</div><button onclick="jawabTebakEmoji('${p[1]}')" style="background:#ff5da2">Lihat Jawaban</button><div id="hasilGame"></div>`; }
+  if(nama=='clicker'){ klikKucing=0; area.innerHTML=`<b>🐱 Clicker Kucing!</b><br><div style="font-size:80px;cursor:pointer" onclick="klikKucingGame()">😹</div><p>Klik: <b id="klikCount">0</b></p>`; }
+  if(nama=='dadu'){ area.innerHTML=`<b>🎲 Dadu King!</b><br><div style="font-size:60px" id="daduHasil">🎲</div><button onclick="lemparDadu()" style="background:#ff5da2">Lempar Dadu!</button><div id="hasilGame"></div>`; }
+  if(nama=='suit'){ area.innerHTML=`<b>✂️ Suit King!</b><br><button onclick="mainSuit('batu')">🪨 Batu</button><button onclick="mainSuit('gunting')">✂️ Gunting</button><button onclick="mainSuit('kertas')">📄 Kertas</button><div id="hasilGame"></div>`; }
+  if(nama=='slot'){ area.innerHTML=`<b>🎰 Slot King!</b><br><div style="font-size:50px" id="slotHasil">❓ ❓ ❓</div><button onclick="putarSlot()" style="background:#ff5da2">Putar!</button><div id="hasilGame"></div>`; }
+  if(nama=='quiz'){ let soal=[['Ibukota Indonesia?','Jakarta'],['Kucing bahasa Inggris?','Cat'],['2+2?','4'],['Warna bendera Indonesia?','Merah Putih']]; let s=soal[Math.floor(Math.random()*soal.length)]; area.innerHTML=`<b>❓ Quiz: ${s[0]}</b><br><br><input id="jawabQuiz" placeholder="Jawab..."><br><br><button onclick="cekQuiz('${s[1]}')" style="background:#ff5da2">Jawab!</button><div id="hasilGame"></div>`; }
+  if(nama=='math'){ let a=Math.floor(Math.random()*10)+1,b=Math.floor(Math.random()*10)+1; area.innerHTML=`<b>🧮 ${a} + ${b} = ?</b><br><br><input id="jawabMath" type="number" placeholder="Jawab"><br><br><button onclick="cekMath(${a+b})" style="background:#ff5da2">Jawab!</button><div id="hasilGame"></div>`; }
+  if(nama=='jodoh'){ area.innerHTML=`<b>💘 Cek Jodoh!</b><br><input id="nama1" placeholder="Nama Kamu"><br><br><input id="nama2" placeholder="Nama Dia"><br><br><button onclick="cekJodoh()" style="background:#ff5da2">Cek Jodoh!</button><div id="hasilGame"></div>`; }
+  if(nama=='zodiak'){ area.innerHTML=`<b>⭐ Zodiak Kamu!</b><br><input id="tglZodiak" type="date"><br><br><button onclick="cekZodiak()" style="background:#ff5da2">Cek Zodiak!</button><div id="hasilGame"></div>`; }
+  if(nama=='tebakwarna'){ let warna=['Merah','Biru','Hijau','Kuning','Pink']; let w=warna[Math.floor(Math.random()*warna.length)]; let kode={Merah:'🔴',Biru:'🔵',Hijau:'🟢',Kuning:'🟡',Pink:'🩷'}[w]; area.innerHTML=`<b>🎨 Tebak Warna Ini!</b><div style="font-size:60px">${kode}</div><button onclick="cekWarna('${w}')" style="background:#ff5da2">Lihat Jawaban</button><div id="hasilGame"></div>`; }
+  if(['tebakhewan','tebakbuah','tebaknegara','tebakibukota','tebakmakanan','tebakprofesi','tebakfilm','tebakpahlawan','tebaksuara','tebaklagu2','tebakkata','tebaklagu','reaksi','simon','tictactoe','tebakumur','tebakangka2','kertasgunting','memory'].includes(nama)){ area.innerHTML=`<b>🎮 ${nama.toUpperCase()}!</b><br><br><p>Klik tombol di bawah Bos!</p><button onclick="gameRandom('${nama}')" style="background:#ff5da2">Main Sekarang!</button><div id="hasilGame"></div>`; }
+}
+function cekTebakAngka(){ let v=parseInt(document.getElementById('tebakAngkaInput').value); let h=document.getElementById('hasilGame'); if(v==angkaRahasia){ h.innerHTML='✅ BENAR BOS!'; tambahSkor(20); } else if(v<angkaRahasia){ h.innerHTML='⬆️ Lebih besar Bos!'; } else { h.innerHTML='⬇️ Lebih kecil Bos!'; } }
+function jawabTebakEmoji(j){ document.getElementById('hasilGame').innerHTML='Jawaban: <b>'+j+'</b><br><button onclick="tambahSkor(10)">✅ Bener</button>'; }
+function klikKucingGame(){ klikKucing++; document.getElementById('klikCount').innerText=klikKucing; if(klikKucing%10==0) tambahSkor(10); }
+function lemparDadu(){ let d=Math.floor(Math.random()*6)+1; let e=['','⚀','⚁','⚂','⚃','⚄','⚅'][d]; document.getElementById('daduHasil').innerText=e; document.getElementById('hasilGame').innerHTML='Kamu dapet <b>'+d+'</b> Bos!'; if(d==6) tambahSkor(20); else tambahSkor(5); }
+function mainSuit(pilih){ let musuh=['batu','gunting','kertas'][Math.floor(Math.random()*3)]; let h=document.getElementById('hasilGame'); let menang=(pilih=='batu'&&musuh=='gunting')||(pilih=='gunting'&&musuh=='kertas')||(pilih=='kertas'&&musuh=='batu'); if(pilih==musuh) h.innerHTML=`Seri Bos! Musuh juga ${musuh}`; else if(menang){ h.innerHTML=`✅ MENANG! Kamu ${pilih}, Musuh ${musuh}`; tambahSkor(15); } else h.innerHTML=`❌ KALAH! Kamu ${pilih}, Musuh ${musuh}`; }
+function putarSlot(){ let e=['😹','🔥','👑','🍕','💎','⭐']; let a=e[Math.floor(Math.random()*e.length)],b=e[Math.floor(Math.random()*e.length)],c=e[Math.floor(Math.random()*e.length)]; document.getElementById('slotHasil').innerText=a+' '+b+' '+c; let h=document.getElementById('hasilGame'); if(a==b&&b==c){ h.innerHTML='🎉 JACKPOT BOS!'; tambahSkor(50); } else if(a==b||b==c||a==c){ h.innerHTML='✨ Lumayan Bos, 2 sama!'; tambahSkor(10); } else h.innerHTML='❌ Coba lagi Bos!'; }
+function cekQuiz(jawaban){ let v=document.getElementById('jawabQuiz').value.trim().toLowerCase(); let h=document.getElementById('hasilGame'); if(v==jawaban.toLowerCase()){ h.innerHTML='✅ BENAR BOS!'; tambahSkor(15); } else h.innerHTML='❌ Salah Bos! Jawaban: '+jawaban; }
+function cekMath(jawaban){ let v=parseInt(document.getElementById('jawabMath').value); let h=document.getElementById('hasilGame'); if(v==jawaban){ h.innerHTML='✅ BENAR BOS!'; tambahSkor(10); } else h.innerHTML='❌ Salah Bos! Jawaban: '+jawaban; }
+function cekJodoh(){ let a=document.getElementById('nama1').value,b=document.getElementById('nama2').value; if(!a||!b) return alert('Isi 2 nama dulu Bos!'); let persen=Math.floor(Math.random()*41)+60; document.getElementById('hasilGame').innerHTML=`💘 ${a} + ${b} = <b>${persen}%</b> JODOH BOS!`; tambahSkor(5); }
+function cekZodiak(){ let t=document.getElementById('tglZodiak').value; if(!t) return alert('Pilih tanggal lahir dulu Bos!'); let bln=parseInt(t.split('-')[1]); let z=['Capricorn','Aquarius','Pisces','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagitarius'][bln-1]; document.getElementById('hasilGame').innerHTML=`⭐ Zodiak kamu <b>${z}</b> Bos!`; tambahSkor(5); }
+function cekWarna(w){ document.getElementById('hasilGame').innerHTML='Jawaban: <b>'+w+'</b> Bos!'; tambahSkor(5); }
+function gameRandom(nama){
+  let soal={ tebakkata:'Tebak kata: K _ C _ N G (KUCING) <button onclick="tambahSkor(10)">✅ Bener</button>', tebaklagu:'Tebak lagu: "Ku kira kita akan bersama..." (Bernadya - Satu Bulan) <button onclick="tambahSkor(10)">✅ Bener</button>', reaksi:'⚡ Klik ini 5x secepetnya! <button onclick="tambahSkor(5)">KLIK!</button>', simon:'🔴🟢🔵 Urutin: Merah - Hijau - Biru! <button onclick="tambahSkor(10)">✅ Hafal</button>', tictactoe:'❌⭕ KING pilih tengah Bos! <button onclick="tambahSkor(10)">Main</button>', tebakumur:'🎂 Kucing 1 tahun = manusia 15 tahun! <button onclick="tambahSkor(10)">✅ Bener</button>', tebakangka2:'🎯 KING mikir angka 42! <button onclick="tambahSkor(10)">Tebak 42</button>', kertasgunting:'🪨 KING pilih Gunting! <button onclick="tambahSkor(10)">Batu (Menang!)</button>', tebaksuara:'🔊 Suara "Meow" itu? (Kucing!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakpahlawan:'🦸 Proklamasi Indonesia? (Soekarno!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebaklagu2:'🎤 Penyanyi "Satu Bulan"? (Bernadya!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakhewan:'🐶 Hewan setia? (Anjing!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakbuah:'🍓 Buah merah kecil? (Stroberi!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebaknegara:'🌍 Negara paling gede? (Rusia!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakibukota:'🏛️ Ibukota Jepang? (Tokyo!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakmakanan:'🍕 Makanan Italia? (Pizza!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakprofesi:'👨‍🚀 Yang ke bulan? (Astronot!) <button onclick="tambahSkor(10)">✅ Bener</button>', tebakfilm:'🎬 Film kucing oren? (Garfield!) <button onclick="tambahSkor(10)">✅ Bener</button>', memory:'🧠 Hafalin ini Bos: 😹 🔥 👑 - Tutup mata, sebutin! <button onclick="tambahSkor(10)">✅ Hafal</button>' };
+  document.getElementById('hasilGame').innerHTML=soal[nama]||'🎮 Game seru Bos! <button onclick="tambahSkor(5)">+ Poin</button>';
+}
+let listLagu=[]; let indexLagu=0; let timerCari;
+async function cariLaguNow(){
+  clearTimeout(timerCari);
+  timerCari=setTimeout(async()=>{
+    let q=document.getElementById('cariLagu').value.trim(); if(!q) return;
+    try{ let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=10'); let d=await r.json(); listLagu=d.results; indexLagu=0; if(listLagu.length) putarLagu(0); else document.getElementById('infoLagu').innerHTML='<p>Lagu gak ketemu Bos!</p>'; }catch(e){ alert('Gagal cari lagu Bos: '+e.message); }
+  },500);
+}
+function putarLagu(i){
+  indexLagu=i; let lagu=listLagu[i]; let audio=document.getElementById('audioPlayer');
+  document.getElementById('coverLagu').src=lagu.artworkUrl100.replace('100x100','300x300');
+  document.getElementById('coverLagu').style.display='block';
+  document.getElementById('judulLagu').innerText=lagu.trackName;
+  document.getElementById('artisLagu').innerText=lagu.artistName+' - ⏳ Lagi load FULL...';
+  fetch('/api/music-full?q='+encodeURIComponent(lagu.trackName+' '+lagu.artistName)).then(r=>r.json()).then(d=>{
+    if(d.audioUrl){ audio.src=d.audioUrl; audio.play(); document.getElementById('artisLagu').innerText=lagu.artistName+' - ✅ FULL SONG'; lagu.fullUrl=d.audioUrl; showNotif('Lagu FULL ke-play Bos!'); }
+    else { audio.src=lagu.previewUrl; audio.play(); document.getElementById('artisLagu').innerText=lagu.artistName+' - ⚠️ Preview 30 detik'; }
+  }).catch(e=>{ audio.src=lagu.previewUrl; audio.play(); document.getElementById('artisLagu').innerText=lagu.artistName+' - ⚠️ Preview 30 detik'; });
+}
+function playPause(){ let a=document.getElementById('audioPlayer'); if(a.paused) a.play(); else a.pause(); }
+function nextLagu(){ if(!listLagu.length) return; indexLagu=(indexLagu+1)%listLagu.length; putarLagu(indexLagu); }
+function prevLagu(){ if(!listLagu.length) return; indexLagu=(indexLagu-1+listLagu.length)%listLagu.length; putarLagu(indexLagu); }
+function downloadLaguMusik(){
+  if(!listLagu.length) return alert('Cari lagu dulu Bos!');
+  let lagu=listLagu[indexLagu]; let urlDownload=lagu.fullUrl||lagu.previewUrl;
+  let box=document.getElementById('hasilDownloadMusik'); box.innerHTML='⏳ Lagi download FULL '+lagu.trackName+'...';
+  let a=document.createElement('a'); a.href=urlDownload; a.download=lagu.trackName+' - '+lagu.artistName+(lagu.fullUrl?' [FULL].mp3':'.mp3'); a.target='_blank'; document.body.appendChild(a); a.click(); a.remove();
+  box.innerHTML='✅ Lagi di-download Bos! '+(lagu.fullUrl?'Ini FULL Bos!':'Ini masih preview Bos!'); showNotif('MP3 ke-download Bos!');
+}
+document.getElementById('fotoInput').addEventListener('change', function(e){
+  let f=e.target.files[0]; if(!f) return; let r=new FileReader();
+  r.onload=function(ev){ let img=document.getElementById('imgPreview'); img.src=ev.target.result; img.style.display='block'; document.getElementById('previewKosong').style.display='none'; showNotif('Foto ke-load Bos!'); };
+  r.readAsDataURL(f);
+});
+function setFilter(f){ document.getElementById('imgPreview').style.filter=f; showNotif('Filter diganti Bos!'); }
+function updateTeks(){ document.getElementById('teksOverlay').innerText=document.getElementById('inputTeks').value; }
+function tambahEmoji(e){ document.getElementById('emojiOverlay').innerText+=e; }
+function gayaTeks(mode){
+  let el=document.getElementById('teksOverlay');
+  if(mode=='tebal'){ el.style.fontWeight='900'; el.style.fontStyle='normal'; el.style.textDecoration='none'; el.style.textShadow='2px 2px 0 #000'; }
+  if(mode=='miring'){ el.style.fontStyle='italic'; }
+  if(mode=='garis'){ el.style.textDecoration='underline'; }
+  if(mode=='bayangan'){ el.style.textShadow='3px 3px 0 #ff5da2, 6px 6px 0 #000'; }
+  if(mode=='outline'){ el.style.color='transparent'; el.style.webkitTextStroke='2px white'; el.style.textShadow='none'; }
+  if(mode=='normal'){ el.style.fontWeight='900'; el.style.fontStyle='normal'; el.style.textDecoration='none'; el.style.textShadow='2px 2px 0 #000'; el.style.color='white'; el.style.webkitTextStroke='0px'; }
+}
+function ukuranTeks(mode){ let el=document.getElementById('teksOverlay'); if(mode=='kecil') el.style.fontSize='16px'; if(mode=='sedang') el.style.fontSize='28px'; if(mode=='besar') el.style.fontSize='40px'; if(mode=='jumbo') el.style.fontSize='55px'; }
+function warnaTeks(c){ let el=document.getElementById('teksOverlay'); el.style.color=c; el.style.webkitTextStroke='0px'; if(c=='black') el.style.textShadow='2px 2px 0 #fff'; else el.style.textShadow='2px 2px 0 #000'; }
+function fontTeks(f){ document.getElementById('teksOverlay').style.fontFamily=f; }
+function posisiTeks(p){ let el=document.getElementById('teksOverlay'); if(p=='top'){ el.style.top='10px'; el.style.bottom='auto'; } if(p=='middle'){ el.style.top='45%'; el.style.bottom='auto'; } if(p=='bottom'){ el.style.top='auto'; el.style.bottom='10px'; } }
+function hapusSatuEmoji(){ let el=document.getElementById('emojiOverlay'); el.innerText=el.innerText.slice(0,-2); showNotif('Satu emoji dihapus Bos!'); }
+function hapusSemuaEmoji(){ document.getElementById('emojiOverlay').innerText=''; showNotif('Emoji dihapus semua Bos!'); }
+function hapusTeksEdit(){ document.getElementById('inputTeks').value=''; document.getElementById('teksOverlay').innerText=''; showNotif('Teks dihapus Bos!'); }
+function resetEdit(){ document.getElementById('emojiOverlay').innerText=''; document.getElementById('teksOverlay').innerText=''; document.getElementById('inputTeks').value=''; document.getElementById('imgPreview').style.filter='none'; showNotif('Edit di-reset Bos!'); }
+function bikinStiker(){
+  let img=document.getElementById('imgPreview'); if(!img.src) return alert('Pilih foto dulu Bos!');
+  let c=document.createElement('canvas'); c.width=512; c.height=512; let ctx=c.getContext('2d'); ctx.clearRect(0,0,512,512);
+  ctx.save(); ctx.beginPath(); ctx.arc(256,256,200,0,Math.PI*2); ctx.closePath(); ctx.clip();
+  ctx.filter=img.style.filter||'none';
+  let iw=img.naturalWidth||512; let ih=img.naturalHeight||512; let scale=Math.max(400/iw,400/ih); let w=iw*scale; let h=ih*scale;
+  ctx.drawImage(img,256-w/2,256-h/2,w,h); ctx.restore(); ctx.filter='none';
+  ctx.beginPath(); ctx.arc(256,256,200,0,Math.PI*2); ctx.lineWidth=22; ctx.strokeStyle='white'; ctx.stroke();
+  let teks=document.getElementById('teksOverlay').innerText;
+  if(teks){ ctx.font='900 38px system-ui'; ctx.textAlign='center'; ctx.lineWidth=8; ctx.strokeStyle='black'; ctx.strokeText(teks,256,90); ctx.fillStyle='white'; ctx.fillText(teks,256,90); }
+  let emoji=document.getElementById('emojiOverlay').innerText;
+  if(emoji){ ctx.font='70px system-ui'; ctx.textAlign='center'; ctx.fillText(emoji,256,470); }
+  let url=c.toDataURL('image/png'); window.stikerTerakhir=url;
+  document.getElementById('boxHasilStiker').style.display='block';
+  document.getElementById('boxHasilStiker').innerHTML=`<p style="text-align:center"><b>😹 Stiker Kamu Jadi Bos!</b></p><img src="${url}" style="width:200px;height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto"><br><button onclick="downloadStikerNow()" style="width:100%;background:#00ff00;color:#000">⬇️ DOWNLOAD STIKER (PNG)</button><button onclick="shareStiker()" style="width:100%;margin-top:6px;background:#ff5da2">📤 SHARE STIKER KE WA / TIKTOK</button>`;
+  showNotif('Stiker jadi Bos!');
+}
+function downloadStikerNow(){ if(!window.stikerTerakhir) return alert('Bikin stiker dulu Bos!'); let a=document.createElement('a'); a.href=window.stikerTerakhir; a.download='stiker-king-bangcats-'+Date.now()+'.png'; a.click(); showNotif('Stiker ke-download Bos!'); }
+async function shareStiker(){
+  if(!window.stikerTerakhir) return alert('Bikin stiker dulu Bos!');
+  try{ let res=await fetch(window.stikerTerakhir); let blob=await res.blob(); let file=new File([blob],'stiker.png',{type:'image/png'}); if(navigator.share && navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'Stiker King Bangcats',text:'Stiker dari KING BANGCATS AI 😹👑'}); } else { downloadStikerNow(); alert('HP kamu gak support share langsung Bos, udah aku downloadin aja Bos!'); } }catch(e){ downloadStikerNow(); }
+}
+function bikinStikerKotak(){
+  let img=document.getElementById('imgPreview'); if(!img.src) return alert('Pilih foto dulu Bos!');
+  let c=document.createElement('canvas'); c.width=512; c.height=512; let ctx=c.getContext('2d');
+  ctx.fillStyle='white'; ctx.fillRect(0,0,512,512); ctx.filter=img.style.filter||'none'; ctx.drawImage(img,20,20,472,472); ctx.filter='none';
+  let teks=document.getElementById('teksOverlay').innerText;
+  if(teks){ ctx.font='900 36px system-ui'; ctx.textAlign='center'; ctx.lineWidth=6; ctx.strokeStyle='black'; ctx.strokeText(teks,256,50); ctx.fillStyle='white'; ctx.fillText(teks,256,50); }
+  let url=c.toDataURL('image/png'); window.stikerTerakhir=url;
+  document.getElementById('boxHasilStiker').style.display='block';
+  document.getElementById('boxHasilStiker').innerHTML=`<img src="${url}" style="width:200px;display:block;margin:0 auto"><br><button onclick="downloadStikerNow()" style="width:100%;background:#00ff00;color:#000">⬇️ DOWNLOAD STIKER KOTAK</button>`;
+  showNotif('Stiker kotak jadi Bos!');
+}
+function bikinStikerHati(){
+  let img=document.getElementById('imgPreview'); if(!img.src) return alert('Pilih foto dulu Bos!');
+  let c=document.createElement('canvas'); c.width=512; c.height=512; let ctx=c.getContext('2d');
+  ctx.save(); ctx.beginPath(); ctx.moveTo(256,460); ctx.bezierCurveTo(50,300,50,80,150,80); ctx.bezierCurveTo(210,80,256,140,256,200); ctx.bezierCurveTo(256,140,302,80,362,80); ctx.bezierCurveTo(462,80,462,300,256,460); ctx.closePath(); ctx.clip();
+  ctx.filter=img.style.filter||'none'; ctx.drawImage(img,0,0,512,512); ctx.restore(); ctx.lineWidth=18; ctx.strokeStyle='white'; ctx.stroke();
+  let url=c.toDataURL('image/png'); window.stikerTerakhir=url;
+  document.getElementById('boxHasilStiker').style.display='block';
+  document.getElementById('boxHasilStiker').innerHTML=`<img src="${url}" style="width:200px;display:block;margin:0 auto"><br><button onclick="downloadStikerNow()" style="width:100%;background:#ff5da2">⬇️ DOWNLOAD STIKER HATI</button>`;
+  showNotif('Stiker hati jadi Bos! ❤️');
+}
+function downloadFoto(){
+  let img=document.getElementById('imgPreview'); if(!img.src) return alert('Pilih foto dulu Bos!');
+  let teks=document.getElementById('teksOverlay').innerText; let emoji=document.getElementById('emojiOverlay').innerText;
+  let c=document.createElement('canvas'); c.width=img.naturalWidth||800; c.height=img.naturalHeight||800; let ctx=c.getContext('2d');
+  ctx.filter=img.style.filter||'none'; ctx.drawImage(img,0,0,c.width,c.height); ctx.filter='none';
+  if(teks){ let st=document.getElementById('teksOverlay').style; let ukuran=parseInt(st.fontSize)||28; let skala=c.width/400; ctx.font='900 '+(ukuran*skala)+'px '+(st.fontFamily||'system-ui'); ctx.textAlign='center'; ctx.fillStyle=st.color||'white'; ctx.shadowColor='black'; ctx.shadowBlur=5; let y=60*skala; if(st.top && st.top.includes('45%')) y=c.height/2; if(st.bottom=='10px') y=c.height-60*skala; ctx.fillText(teks,c.width/2,y); ctx.shadowBlur=0; }
+  if(emoji){ let skala=c.width/400; ctx.font=(50*skala)+'px system-ui'; ctx.textAlign='center'; ctx.fillText(emoji,c.width/2,c.height-20*skala); }
+  let a=document.createElement('a'); a.download='king-bangcats-edit-'+Date.now()+'.jpg'; a.href=c.toDataURL('image/jpeg',0.95); a.click(); showNotif('Foto ke-save ke Galeri Bos!');
+}
+function saveKeGaleri(){ downloadFoto(); }
+async function downloadLagu(tipe){
+  let l = document.getElementById('linkDownload').value.trim();
+  if(!l) return alert('Paste link dulu Bos!');
+  let box = document.getElementById('hasilDownload');
+  box.innerHTML = '⏳ Lagi ngambil via RapidAPI Bos...';
+  try{
+    let r = await fetch('/api/download', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ url: l, tipe: tipe })
+    });
+    let d = await r.json();
+    if(d.error){ box.innerHTML = '❌ Gagal Bos: ' + d.error; return; }
+    let video = d.links?.[0]?.link || d.link;
+    if(!video){ box.innerHTML = '❌ Link video gak ketemu Bos!'; return; }
+    let a = document.createElement('a');
+    a.href = video; a.download = 'king-bangcats-'+Date.now()+(tipe=='mp3'?'.mp3':'.mp4');
+    a.target = '_blank'; document.body.appendChild(a); a.click(); a.remove();
+    box.innerHTML = '✅ Berhasil Bos! Cek <b>File > Download / Galeri</b> HP kamu Bos!<br><a href="'+video+'" target="_blank" style="color:#00ff88;font-weight:800">KLIK Kalo Belum Ke-Download Bos!</a>';
+    showNotif('Download berhasil Bos!');
+  }catch(e){ box.innerHTML = '❌ Error Bos: ' + e.message; }
+}
+document.getElementById('kotaCuaca').value='-6.20,106.84';
+cekCuaca(); cekSholat(); updateSkor();
+let sapaanRandom = ["Yo Bos! 👑","Eh, dateng Bos? 😹","Woi Bos! 🔥","Halo Bos! 👑","Yoii Bos! 😹","Bosku! 👑","Weh Bos! 😎","Yo Bos, gas! 🔥","Halo halo Bos! 😹","Eh, Bos ku! 👑","Yo Bos, KING di sini! 👑","Bos! KING nya Catur K.A! 😹"];
+document.getElementById('chatBox').innerHTML = `<div class="msg ai">${acak(sapaanRandom)}</div>`;
+</script>
+</body>
+</html>
